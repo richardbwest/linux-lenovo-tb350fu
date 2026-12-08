@@ -1,0 +1,7 @@
+#!/bin/sh
+(
+  sleep 1
+  wlr-randr --output Unknown-1 --transform 270 >/dev/null 2>&1 || true
+) &
+swaybg -i /usr/share/backgrounds/tb350fu-deep-space.png -m fill >/dev/null 2>&1 &
+(sleep 2; pkill -x xfce4-panel >/dev/null 2>&1 || true; pkill -x xfdesktop >/dev/null 2>&1 || true; pgrep -x waybar >/dev/null || waybar >/tmp/waybar.log 2>&1 &) &

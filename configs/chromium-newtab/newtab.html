@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <div class="backdrop"></div>
+  <main class="container">
+    <header class="clock-block">
+      <div id="clock" class="clock">00:00</div>
+      <div id="date" class="date"></div>
+    </header>
+
+    <form id="search-form" class="search-bar" autocomplete="off">
+      <svg class="ddg-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Search DuckDuckGo or enter URL..."
+        autofocus
+        spellcheck="false"
+      />
+      <span class="ddg-badge">DuckDuckGo</span>
+    </form>
+
+    <section class="sites-section">
+      <div id="sites-grid" class="sites-grid"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Pin Shortcut</h3>
+      <input id="pin-title" type="text" placeholder="Name (e.g. YouTube)" />
+      <input id="pin-url" type="text" placeholder="URL (e.g. youtube.com)" />
+      <div class="modal-actions">
+        <button id="pin-cancel" type="button" class="btn-secondary">Cancel</button>
+        <button id="pin-save" type="button" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

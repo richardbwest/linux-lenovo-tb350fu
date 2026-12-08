@@ -1,0 +1,25 @@
+# Build artifacts & images
+*.img
+*.img.gz
+*.img.xz
+*.deb
+*.AppImage
+*.o
+*.ko
+*.mod*
+*.dtb
+*.dtbo
+out/
+build/
+
+# Proprietary firmware & stock backups (never commit)
+*.bin
+*.fw
+stock_backup/
+firmware/
+
+# OS / editor noise
+.DS_Store
+*~
+*.swp
+*.log

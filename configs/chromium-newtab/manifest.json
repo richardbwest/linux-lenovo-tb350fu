@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Deep Space New Tab",
+  "version": "1.0.0",
+  "description": "Clean dark-glass New Tab with live clock, DuckDuckGo search, and most-visited sites.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "topSites",
+    "storage",
+    "favicon"
+  ]
+}

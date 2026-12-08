@@ -1,0 +1,90 @@
+* {
+    border: none;
+    font-family: "Noto Sans", "Font Awesome 5 Free", "Font Awesome 5 Brands", "FontAwesome", sans-serif;
+    font-size: 16px;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+.modules-center {
+    background: rgba(20, 22, 32, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 26px;
+    padding: 6px 16px;
+}
+
+#custom-menu,
+#custom-chrome,
+#custom-cursor,
+#custom-steam,
+#custom-files,
+#custom-terminal,
+#custom-editor,
+#custom-power {
+    font-size: 26px;
+    color: #e8ecf8;
+    padding: 4px 12px;
+    margin: 2px 2px;
+    border-radius: 16px;
+    transition: background 0.15s ease;
+}
+
+#custom-menu:hover,
+#custom-chrome:hover,
+#custom-cursor:hover,
+#custom-steam:hover,
+#custom-files:hover,
+#custom-terminal:hover,
+#custom-editor:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+#custom-power {
+    color: #ff6b6b;
+}
+
+#custom-power:hover {
+    background: rgba(255, 107, 107, 0.22);
+}
+
+#custom-sep1,
+#custom-sep2 {
+    color: rgba(255, 255, 255, 0.22);
+    font-size: 24px;
+    padding: 0 4px;
+}
+
+#taskbar button {
+    padding: 4px 8px;
+    margin: 2px 3px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+#taskbar button.active {
+    background: rgba(130, 170, 255, 0.28);
+    border-bottom: 3px solid #82aaff;
+}
+
+#taskbar button:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+#network,
+#battery,
+#clock {
+    color: #e8ecf8;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+#battery.warning {
+    color: #ffd166;
+}
+
+#battery.critical {
+    color: #ff6b6b;
+}

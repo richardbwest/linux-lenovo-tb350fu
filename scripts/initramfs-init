@@ -1,0 +1,109 @@
+#!/bin/busybox sh
+# Lenovo Tab P11 (2nd Gen) TB350FU — Mainline Linux initramfs
+# 1. Tries to mount microSD card rootfs (LABEL=TB350FU_ROOT or /dev/mmcblk0p1)
+#    and switch_root to it (unless tb350fu.rescue is set).
+# 2. Otherwise starts USB NCM Ethernet (10.15.19.82/24) + DHCP + telnetd root shell.
+
+/bin/busybox mkdir -p /bin /sbin /usr/bin /usr/sbin /proc /sys /dev /run /tmp /newroot /etc
+/bin/busybox --install -s 2>/dev/null
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+
+mount -t proc -o nosuid,nodev,noexec proc /proc
+mount -t sysfs -o nosuid,nodev,noexec sysfs /sys
+mount -t devtmpfs -o mode=0755,nosuid devtmpfs /dev
+mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /run
+mkdir -p /dev/pts && mount -t devpts devpts /dev/pts
+ln -sf /proc/mounts /etc/mtab
+
+msg() { echo "tb350fu-init: $*" > /dev/kmsg 2>/dev/null; echo "tb350fu-init: $*"; }
+
+RESCUE=0
+ROOTDEV=""
+for arg in $(cat /proc/cmdline); do
+    case "$arg" in
+        tb350fu.rescue) RESCUE=1 ;;
+        root=*) ROOTDEV="${arg#root=}" ;;
+    esac
+done
+
+start_usb_net() {
+    msg "bringing up USB NCM Ethernet on 10.15.19.82/24..."
+    mkdir -p /sys/kernel/config
+    mount -t configfs none /sys/kernel/config 2>/dev/null || true
+    G=/sys/kernel/config/usb_gadget/tb350fu
+    UDC=""
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+        UDC=$(ls /sys/class/udc 2>/dev/null | head -n1)
+        [ -n "$UDC" ] && break
+        sleep 1
+    done
+    if [ -n "$UDC" ] && [ ! -d "$G" ]; then
+        mkdir -p "$G/strings/0x409" "$G/configs/c.1/strings/0x409" "$G/functions/ncm.usb0"
+        echo 0x1d6b > "$G/idVendor"
+        echo 0x0104 > "$G/idProduct"
+        echo "Lenovo" > "$G/strings/0x409/manufacturer"
+        echo "TB350FU Mainline Linux" > "$G/strings/0x409/product"
+        echo "tb350fu-linux" > "$G/strings/0x409/serialnumber"
+        echo "NCM" > "$G/configs/c.1/strings/0x409/configuration"
+        echo "ee:b2:17:5c:b0:26" > "$G/functions/ncm.usb0/host_addr"
+        echo "82:33:c4:62:3a:75" > "$G/functions/ncm.usb0/dev_addr"
+        ln -s "$G/functions/ncm.usb0" "$G/configs/c.1/"
+        echo "$UDC" > "$G/UDC"
+        sleep 1
+    fi
+    ip link set usb0 mtu 1280 up 2>/dev/null || true
+    ip addr add 10.15.19.82/24 dev usb0 2>/dev/null || true
+    nc -lk -p 2323 -e /bin/sh &
+    msg "USB NCM ready: nc 10.15.19.82 2323 (UDC=${UDC:-none})"
+}
+
+find_sd_root() {
+    for i in 1 2 3 4 5 6; do
+        if [ -n "$ROOTDEV" ] && [ -b "$ROOTDEV" ]; then
+            echo "$ROOTDEV"
+            return 0
+        fi
+        # Try by filesystem label TB350FU_ROOT first
+        DEV=$(blkid 2>/dev/null | awk -F: '/LABEL="TB350FU_ROOT"/{print $1; exit}')
+        if [ -n "$DEV" ] && [ -b "$DEV" ]; then
+            echo "$DEV"
+            return 0
+        fi
+        # Fallback: first partition of microSD card
+        if [ -b /dev/mmcblk0p1 ]; then
+            echo "/dev/mmcblk0p1"
+            return 0
+        fi
+        sleep 1
+    done
+    return 1
+}
+
+if [ "$RESCUE" -eq 0 ]; then
+    DEV=$(find_sd_root || true)
+    if [ -n "$DEV" ]; then
+        msg "found SD root device $DEV, attempting mount..."
+        if mount -o rw "$DEV" /newroot 2>/dev/null; then
+            if [ -x /newroot/sbin/init ] || [ -L /newroot/sbin/init ]; then
+                msg "switching root to $DEV!"
+                mount --move /proc /newroot/proc 2>/dev/null || umount /proc
+                mount --move /sys /newroot/sys 2>/dev/null || umount /sys
+                mount --move /dev /newroot/dev 2>/dev/null || umount /dev
+                mount --move /run /newroot/run 2>/dev/null || umount /run
+                exec switch_root /newroot /sbin/init
+            fi
+            msg "$DEV mounted, but no /sbin/init found — falling back to USB rescue shell"
+            umount /newroot 2>/dev/null || true
+        else
+            msg "failed to mount $DEV — falling back to USB rescue shell"
+        fi
+    else
+        msg "no SD rootfs found — entering USB rescue shell"
+    fi
+fi
+
+start_usb_net
+setsid sh -c 'exec sh </dev/console >/dev/console 2>&1' &
+while true; do
+    sleep 60
+done

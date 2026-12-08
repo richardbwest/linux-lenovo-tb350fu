@@ -1,0 +1,1 @@
+SUBSYSTEM=="power_supply", KERNEL=="bq25890-charger-*", ACTION=="add|change", ATTR{online}=="1", ATTR{input_current_limit}="2000000"

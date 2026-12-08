@@ -1,0 +1,4 @@
+evdev:input:b0018v17EFp6160*
+ KEYBOARD_KEY_c0224=esc
+ KEYBOARD_KEY_c0390=leftmeta
+ KEYBOARD_KEY_c0394=f13

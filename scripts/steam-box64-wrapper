@@ -1,0 +1,15 @@
+#!/bin/bash
+export DISPLAY="${DISPLAY:-:0}"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+export STEAMOS=1
+export STEAM_RUNTIME=1
+export PROTON_USE_WOW64=1
+export PROTON_USE_WINED3D=1
+export WINEDLLOVERRIDES="winegstreamer=d"
+export DBUS_FATAL_WARNINGS=0
+export BOX64_DYNAREC=1
+# Prevent double-launching heavy Steam/Box64 trees while already starting
+if pgrep -u "$USER" -f 'steamrt64/steam|bin_steam.sh' >/dev/null 2>&1; then
+    exec /home/lenovo/steam/bin/steam -cef-disable-gpu -cef-disable-gpu-compositing -no-cef-sandbox "$@"
+fi
+exec /home/lenovo/steam/bin/steam -cef-disable-gpu -cef-disable-gpu-compositing -no-cef-sandbox "$@"

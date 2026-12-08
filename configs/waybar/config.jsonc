@@ -1,0 +1,100 @@
+{
+  "layer": "bottom",
+  "position": "bottom",
+  "exclusive": false,
+  "passthrough": false,
+  "margin-bottom": 12,
+  "height": 74,
+  "spacing": 6,
+  "modules-center": [
+    "custom/menu",
+    "custom/chrome",
+    "custom/cursor",
+    "custom/steam",
+    "custom/files",
+    "custom/terminal",
+    "custom/editor",
+    "custom/sep1",
+    "wlr/taskbar",
+    "custom/sep2",
+    "network",
+    "battery",
+    "clock",
+    "custom/power"
+  ],
+  "custom/menu": {
+    "format": "",
+    "tooltip-format": "Applications",
+    "on-click": "xfce4-appfinder"
+  },
+  "custom/chrome": {
+    "format": "",
+    "tooltip-format": "Chromium",
+    "on-click": "/usr/local/bin/tb350fu-chrome"
+  },
+  "custom/cursor": {
+    "format": "",
+    "tooltip-format": "Grok Build (Cursor)",
+    "on-click": "cursor"
+  },
+  "custom/steam": {
+    "format": "",
+    "tooltip-format": "Steam",
+    "on-click": "/usr/local/bin/steam"
+  },
+  "custom/files": {
+    "format": "",
+    "tooltip-format": "Files",
+    "on-click": "thunar"
+  },
+  "custom/terminal": {
+    "format": "",
+    "tooltip-format": "Terminal",
+    "on-click": "xfce4-terminal"
+  },
+  "custom/editor": {
+    "format": "",
+    "tooltip-format": "Text Editor",
+    "on-click": "gnome-text-editor"
+  },
+  "custom/sep1": {
+    "format": "|",
+    "tooltip": false
+  },
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 36,
+    "icon-theme": "Papirus-Dark",
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close"
+  },
+  "custom/sep2": {
+    "format": "|",
+    "tooltip": false
+  },
+  "network": {
+    "format-wifi": "",
+    "format-ethernet": "",
+    "format-disconnected": "⚠",
+    "tooltip-format": "{essid} ({signalStrength}%) {ipaddr}"
+  },
+  "battery": {
+    "states": {
+      "warning": 25,
+      "critical": 12
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-icons": ["", "", "", "", ""]
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A, %d %B %Y}"
+  },
+  "custom/power": {
+    "format": "",
+    "tooltip-format": "Power Menu",
+    "on-click": "xfce4-session-logout"
+  }
+}

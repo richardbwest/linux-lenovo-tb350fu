@@ -1,0 +1,7 @@
+#!/bin/sh
+if pgrep -f '/usr/lib/chromium/chromium' >/dev/null 2>&1; then
+    sleep 0.15
+    exec wtype -M ctrl -k t -m ctrl
+else
+    exec chromium --start-maximized >/dev/null 2>&1
+fi
