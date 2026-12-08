@@ -7,6 +7,14 @@ Native mainline **Linux 7.3.3** + **Debian 13 (Trixie) ARM64** port for the **Le
 
 ---
 
+## Screenshots
+
+| Wayland Desktop (`labwc` + `waybar` bottom dock) | Mainline Linux 7.3.3 & Mali-G57 (`panfrost`) Readout |
+| --- | --- |
+| ![Desktop](screenshots/desktop.jpg) | ![System Info](screenshots/sysinfo.jpg) |
+
+---
+
 ## Hardware Status (`TB350FU` / MT8781 / 6 GiB RAM / 128 GiB UFS)
 
 | Subsystem | Component / Driver | Status | Notes |
