@@ -15,7 +15,7 @@ mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /run
 mkdir -p /dev/pts && mount -t devpts devpts /dev/pts
 ln -sf /proc/mounts /etc/mtab
 
-msg() { echo "tb350fu-init: $*" > /dev/kmsg 2>/dev/null; echo "tb350fu-init: $*"; }
+msg() { echo "tb350fu-init: $*" > /dev/kmsg 2>/dev/null; }
 
 RESCUE=0
 ROOTDEV=""

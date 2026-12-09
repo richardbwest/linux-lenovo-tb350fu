@@ -1,7 +1,37 @@
 #!/bin/sh
 STATUS=$(cat /sys/class/power_supply/mm8013/status 2>/dev/null || echo Unknown)
 CAP=$(cat /sys/class/power_supply/mm8013/capacity 2>/dev/null || echo 100)
-if [ "$STATUS" = "Discharging" ] && [ "$CAP" -le 5 ] 2>/dev/null; then
-    logger -t tb350fu-lowbat "Battery critical ($CAP% Discharging) — powering off cleanly"
-    /usr/bin/systemctl poweroff
+STATE=/run/tb350fu-bat-notified
+
+notify_user() {
+    URG="$1"; TITLE="$2"; BODY="$3"
+    su - lenovo -c "XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus notify-send -u '$URG' -i battery-caution '$TITLE' '$BODY'" >/dev/null 2>&1 || true
+}
+
+if [ "$STATUS" != "Discharging" ]; then
+    rm -f "$STATE"
+    exit 0
+fi
+
+LAST=$(cat "$STATE" 2>/dev/null || echo 100)
+
+if [ "$CAP" -le 5 ] 2>/dev/null; then
+    if [ "$LAST" -gt 5 ]; then
+        echo 5 > "$STATE"
+        notify_user critical "Battery Critical ($CAP%)" "Shutting down cleanly in 10 seconds..."
+        logger -t tb350fu-lowbat "Battery critical ($CAP% Discharging) — powering off cleanly"
+        sleep 10
+        STATUS2=$(cat /sys/class/power_supply/mm8013/status 2>/dev/null || echo Unknown)
+        [ "$STATUS2" = "Discharging" ] && /usr/bin/systemctl poweroff
+    fi
+elif [ "$CAP" -le 10 ] 2>/dev/null; then
+    if [ "$LAST" -gt 10 ]; then
+        echo 10 > "$STATE"
+        notify_user critical "Battery Very Low ($CAP%)" "Plug in a charger soon."
+    fi
+elif [ "$CAP" -le 15 ] 2>/dev/null; then
+    if [ "$LAST" -gt 15 ]; then
+        echo 15 > "$STATE"
+        notify_user normal "Low Battery ($CAP%)" "Battery is below 15%."
+    fi
 fi

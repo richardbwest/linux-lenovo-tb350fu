@@ -44,7 +44,7 @@
 		ranges;
 
 		stdout-path = "serial0:921600n1";
-		bootargs = "console=tty0 fbcon=rotate:1 loglevel=7 panic=30 clk_ignore_unused pd_ignore_unused ramoops.mem_address=0x48090000 ramoops.mem_size=0xe0000 ramoops.record_size=0x1000 ramoops.console_size=0x40000 ramoops.ftrace_size=0 ramoops.pmsg_size=0x10000 arm64.nomte";
+		bootargs = "console=tty0 fbcon=rotate:1 quiet splash loglevel=3 vt.global_cursor_default=0 systemd.show_status=false panic=30 clk_ignore_unused pd_ignore_unused ramoops.mem_address=0x48090000 ramoops.mem_size=0xe0000 ramoops.record_size=0x1000 ramoops.console_size=0x40000 ramoops.ftrace_size=0 ramoops.pmsg_size=0x10000 arm64.nomte";
 
 		/* Active OVL0 Layer 1 framebuffer (1200x2000x4 = 0x927c00 @ 0xfec1d000) */
 		framebuffer@fec1d000 {
