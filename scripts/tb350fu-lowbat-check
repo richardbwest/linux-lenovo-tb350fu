@@ -1,0 +1,7 @@
+#!/bin/sh
+STATUS=$(cat /sys/class/power_supply/mm8013/status 2>/dev/null || echo Unknown)
+CAP=$(cat /sys/class/power_supply/mm8013/capacity 2>/dev/null || echo 100)
+if [ "$STATUS" = "Discharging" ] && [ "$CAP" -le 5 ] 2>/dev/null; then
+    logger -t tb350fu-lowbat "Battery critical ($CAP% Discharging) — powering off cleanly"
+    /usr/bin/systemctl poweroff
+fi

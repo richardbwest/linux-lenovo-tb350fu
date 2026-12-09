@@ -1,0 +1,6 @@
+[Unit]
+Description=TB350FU Critical Low-Battery Clean Shutdown
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/tb350fu-lowbat-check

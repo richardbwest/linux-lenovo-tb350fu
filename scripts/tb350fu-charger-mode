@@ -1,0 +1,13 @@
+#!/bin/sh
+grep -q 'androidboot.mode=charger' /proc/cmdline || exit 0
+echo 2000000 > /sys/class/power_supply/bq25890-charger-0/input_current_limit 2>/dev/null || true
+echo 80 > /sys/class/backlight/ktz8866-backlight/brightness 2>/dev/null || true
+logger -t tb350fu-charger "Offline charger mode detected — charging quietly until >=10%"
+while true; do
+    ONLINE=$(cat /sys/class/power_supply/bq25890-charger-0/online 2>/dev/null || echo 0)
+    CAP=$(cat /sys/class/power_supply/mm8013/capacity 2>/dev/null || echo 100)
+    [ "$ONLINE" = "0" ] && /usr/bin/systemctl poweroff && exit 0
+    [ "$CAP" -ge 10 ] 2>/dev/null && break
+    sleep 5
+done
+echo 600 > /sys/class/backlight/ktz8866-backlight/brightness 2>/dev/null || true

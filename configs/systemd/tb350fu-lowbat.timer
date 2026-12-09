@@ -1,0 +1,9 @@
+[Unit]
+Description=Check TB350FU battery every 30s for clean 5% shutdown
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=30s
+
+[Install]
+WantedBy=timers.target

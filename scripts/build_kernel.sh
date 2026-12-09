@@ -59,6 +59,7 @@ cp "$ROOT_DIR/refs/zinwa-q25-linux/cachyos/config-mt6789-mainline-7.3.aarch64" "
     --enable CONFIG_BACKLIGHT_KTZ8866 \
     --enable CONFIG_CHARGER_BQ25890 \
     --enable CONFIG_FUEL_GAUGE_MM8013 \
+    --enable CONFIG_POWER_RESET_MT6323 \
     --enable CONFIG_SPI_MT65XX \
     --module CONFIG_TOUCHSCREEN_HIMAX_HX83102J_SPI \
     --module CONFIG_SPI_SPIDEV \

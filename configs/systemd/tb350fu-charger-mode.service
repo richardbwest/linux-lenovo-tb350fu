@@ -1,0 +1,10 @@
+[Unit]
+Description=TB350FU Low-Power Offline Charger Guard
+Before=lightdm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/tb350fu-charger-mode
+
+[Install]
+WantedBy=multi-user.target
